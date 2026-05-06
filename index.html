@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Project</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>My Dashboard</h1>
+      <p class="sub">Profile + To-Do List + API interaction</p>
+    </div>
+
+    <button id="themeToggleBtn" class="secondary theme-toggle" type="button" aria-pressed="false" title="Toggle dark mode">
+      Dark Mode
+    </button>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Profile</h2>
+
+      <div class="row">
+        <label for="nameInput">Name</label>
+        <input id="nameInput" type="text" placeholder="Your name" />
+        <small id="nameError" class="error"></small>
+      </div>
+
+      <div class="row">
+        <label for="emailInput">Email</label>
+        <input id="emailInput" type="email" placeholder="you@example.com" />
+        <small id="emailError" class="error"></small>
+      </div>
+
+      <div class="actions">
+        <button id="saveProfileBtn">Save Profile</button>
+        <button id="resetProfileBtn" class="secondary">Reset</button>
+      </div>
+
+      <div class="mini">
+        <div><span class="tag">Current Name:</span> <span id="currentName">-</span></div>
+        <div><span class="tag">Current Email:</span> <span id="currentEmail">-</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>To-Do List</h2>
+
+      <div class="row">
+        <label for="taskInput">New Task</label>
+        <input id="taskInput" type="text" placeholder="e.g., Study arrays for 30 minutes" />
+        <small id="taskError" class="error"></small>
+      </div>
+
+      <div class="actions">
+        <button id="addTaskBtn">Add Task</button>
+        <button id="clearDoneBtn" class="secondary">Clear Done</button>
+      </div>
+
+      <div class="controls">
+        <div class="control">
+          <label for="filterSelect">Filter</label>
+          <select id="filterSelect">
+            <option value="all">All</option>
+            <option value="open">Open</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="sortSelect">Sort</label>
+          <select id="sortSelect">
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="alpha">A → Z</option>
+          </select>
+        </div>
+      </div>
+
+      <ul id="taskList" class="list"></ul>
+
+      <div class="footerLine">
+        <span id="countText">0 tasks</span>
+      </div>
+    </section>
+
+    <section class="card wide">
+      <h2>JSON Storage</h2>
+      <p class="sub2">Save/load your dashboard data using JSON.</p>
+
+      <div class="actions">
+        <button id="saveJsonBtn">Save to Storage</button>
+        <button id="loadJsonBtn" class="secondary">Load from Storage</button>
+        <button id="exportJsonBtn" class="secondary">Export JSON</button>
+      </div>
+
+      <div class="row">
+        <label for="jsonBox">JSON</label>
+        <textarea id="jsonBox" rows="8" placeholder="JSON will show here..."></textarea>
+        <small id="jsonMsg" class="hint"></small>
+      </div>
+
+      <div class="actions">
+        <button id="importJsonBtn">Import JSON</button>
+        <button id="clearStorageBtn" class="danger">Clear Storage</button>
+      </div>
+    </section>
+
+    <section class="card wide">
+      <h2>API Data Viewer</h2>
+      <p>Fetch sample users or posts from a public API.</p>
+
+      <div class="actions">
+        <button id="loadUsersBtn">Load Items</button>
+        <button id="loadPostsBtn" class="secondary">Refresh Items</button>
+        <button id="clearResultsBtn" class="secondary">Clear Results</button>
+      </div>
+
+      <div id="apiStatus" class="status neutral">Pick an option to load data.</div>
+      <div id="apiResults" class="api-grid"></div>
+    </section>
+
+    <section class="card wide">
+      <h2>Express API Save</h2>
+      <p class="sub2">Send item data to the Express backend and show the response.</p>
+
+      <div class="row">
+        <label for="apiTitleInput">Post Title</label>
+        <input id="apiTitleInput" type="text" placeholder="Enter a title" />
+      </div>
+
+      <div class="row">
+        <label for="apiBodyInput">Post Body</label>
+        <textarea id="apiBodyInput" rows="5" placeholder="Enter a short message"></textarea>
+        <small id="apiSaveError" class="error"></small>
+      </div>
+
+      <div class="actions">
+        <button id="sendApiBtn">Send to Express API</button>
+      </div>
+
+      <div id="saveStatus" class="status neutral">Nothing submitted yet.</div>
+      <textarea id="apiResponseBox" rows="8" placeholder="API response will show here..."></textarea>
+    </section>
+  </main>
+
+  <script src="dashboard_project.js"></script>
+</body>
+</html>
